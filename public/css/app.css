@@ -821,6 +821,10 @@ a.wmain { color: var(--ink); text-decoration: none; }
 /* ================= Session (no mascot) ================= */
 .s-count { font-weight: 800; color: var(--ink2); font-size: 14px; white-space: nowrap; }
 .s-count b { color: var(--ink); margin-left: 4px; }
+.s-count { display: flex; align-items: center; gap: 0; }
+.s-again { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 2px 8px 2px 6px; border-radius: 999px; background: var(--red-l); color: light-dark(var(--red-d), #ff8a93); font-size: 13px; font-weight: 800; }
+.s-again .i { width: 14px; height: 14px; }
+@media (max-width: 400px) { .s-count:has(.s-again) .s-title { display: none; } }
 .prompt-card { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-radius: 20px; border: 2px solid var(--line); background: var(--card); margin-bottom: 22px; box-shadow: var(--shadow); }
 .prompt-card .audio { display: flex; gap: 8px; }
 .prompt-card.cloze-b { display: block; }
