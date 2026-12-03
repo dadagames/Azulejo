@@ -257,12 +257,15 @@
     if (!silent) AZ.render();
   };
 
+  // the counter shows how many exercises are finished (a wrong answer doesn't count), and how many wrong ones are still waiting to be redone
   function header() {
     const pct = Math.round(100 * P.done / Math.max(1, P.graded));
+    const again = P.queue.slice(P.i + (P.state === 'answer' ? 0 : 1)).filter(x => x._again).length;
+    const label = `${P.done} van de ${P.graded} klaar` + (again ? `, nog ${again} opnieuw te doen` : '');
     return `<header class="s-head">
       <button class="icon-btn" data-act="s-close" aria-label="Sluiten">${I('x')}</button>
-      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
-      <div class="s-count">${esc(P.title)} <b>${Math.min(P.done + 1, P.graded)}/${P.graded}</b></div>
+      <div class="bar" role="progressbar" aria-label="Voortgang" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+      <div class="s-count" aria-label="${label}" title="${label}"><span class="s-title">${esc(P.title)}</span> <b>${P.done}/${P.graded}</b>${again ? `<span class="s-again">${I('redo')}${again}</span>` : ''}</div>
     </header>`;
   }
   function audioBtns(text) {
@@ -391,7 +394,7 @@
     if (!ok && !P.noRepeat) {
       let again = ex;
       if (P.mode === 'review' && ex._item) { again = AZ.reviewEx(ex._item, true) || ex; again._item = ex._item; }
-      again = Object.assign({}, again, { _seen: true });
+      again = Object.assign({}, again, { _seen: true, _again: true });
       P.queue.splice(Math.min(P.queue.length, P.i + 3 + Math.floor(Math.random() * 3)), 0, again);
     } else if (!ok && P.noRepeat) P.done++;
     const foot = root().querySelector('#s-foot');
